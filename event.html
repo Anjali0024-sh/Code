@@ -1,0 +1,35 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+    <button id="btn">click me</button>
+    <p id="message"></p>
+    <h2 class="name">hello world</h2>
+    <h2 class="name">hello ms. universe</h2>
+</body>
+<script>
+    const tick = document.getElementById("btn")
+    tick.addEventListener("click",()=>{
+        document.getElementById("message").textContent="hello i am here where are you looking "
+    })
+    const heading = document.querySelectorAll(".text");
+    console.log(heading.textContent)
+    const h1 = document.createElement("h1");
+    h1.textContent = "hello nice to meet you ";
+    document.getElementById("message").appendChild(h1)
+</script>
+</html> -->
+
+<div id="old">
+    old container
+</div>
+<button onclick="change()">change text</button>
+<script>
+   function change() {
+      document.getElementById("old").innerHTML = "<b>hello world </b>"
+   }
+</script>

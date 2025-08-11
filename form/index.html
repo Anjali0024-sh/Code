@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <h2>Form Validation</h2>
+    <form id="myForm">
+        <label>Name:</label>
+        <input type="text" id="name"><br>
+        <span id="nameError" style="color:red"></span><br>
+
+        <label>Email:</label>
+        <input type="text" id="email"><br>
+        <span id="emailError" style="color:red"></span><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const form = document.getElementById("myForm");
+
+        // Name Validation - real-time
+        nameInput.addEventListener("input", () => {
+            if (nameInput.value.trim() === "") {
+                nameError.textContent = "Name is required";
+            } else {
+                nameError.textContent = "";
+            }
+        });
+
+        // Email Validation - real-time
+        emailInput.addEventListener("input", () => {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value.trim() === "") {
+                emailError.textContent = "Email is required";
+            } else if (!emailPattern.test(emailInput.value)) {
+                emailError.textContent = "Enter a valid email";
+            } else {
+                emailError.textContent = "";
+            }
+        });
+
+        // Form Submit Validation
+        form.addEventListener("submit", (e) => {
+            let valid = true;
+
+            if (nameInput.value.trim() === "") {
+                nameError.textContent = "Name is required";
+                valid = false;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value.trim() === "") {
+                emailError.textContent = "Email is required";
+                valid = false;
+            } else if (!emailPattern.test(emailInput.value)) {
+                emailError.textContent = "Enter a valid email";
+                valid = false;
+            }
+
+            if (!valid) {
+                e.preventDefault(); // stop form from submitting
+            }
+        });
+    </script>
+</body>
+</html>
